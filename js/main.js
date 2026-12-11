@@ -40,3 +40,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// ==========================================
+// ПРАКТИКА 15 НАЧАЛО
+// ==========================================
+
+function formatPrice(price) {
+  return price.toLocaleString('ru-RU') + ' ₽';
+}
+
+function calculateDiscount(price, discountPercent) {
+  const discountValue = price * discountPercent / 100;
+  return price - discountValue;
+}
+
+function getAvailabilityStatus(isAvailable) {
+  if (isAvailable) {
+    return 'В наличии';
+  } else {
+    return 'Нет в наличии';
+  }
+}
+
+function createShortDescription(product) {
+  return `${product.title} — рейтинг ${product.rating} ★. Статус: ${getAvailabilityStatus(product.isAvailable)}.`;
+}
+
+// ==========================================
+// ВЫПОЛНЕНИЕ РАСЧЕТОВ ДЛЯ ВСЕХ ТОВАРОВ (ЦИКЛ)
+// ==========================================
+
+console.log('--- СПИСОК ВСЕХ ТОВАРОВ ---');
+
+products.forEach((product) => {
+  const finalPrice = calculateDiscount(product.price, product.discountPercent);
+  
+  console.log(createShortDescription(product));
+  console.log(`Цена: ${formatPrice(product.price)} | Со скидкой: ${formatPrice(finalPrice)}`);
+  console.log('-------------------');
+});
+
+
+// ==========================================
+// БЕЗОПАСНЫЙ ВЫВОД НА СТРАНИЦУ
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  const messageElement = document.querySelector('.js-message');
+  
+  if (messageElement) {
+    const firstProduct = products[0]; 
+    const finalPrice = calculateDiscount(firstProduct.price, firstProduct.discountPercent);
+    
+    messageElement.textContent = `JavaScript подключен. В каталоге ${products.length} товаров. Главный хит: ${firstProduct.title} за ${formatPrice(finalPrice)}!`;
+  }
+});
