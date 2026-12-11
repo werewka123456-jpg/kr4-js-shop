@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
-  <title>Каталог товаров – Учебный интернет-магазин</title>
+  <meta name="description" content="Каталог всех товаров в магазине SOUNDHUB.">
+  <title>Каталог – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -29,131 +29,32 @@
   </header>
 
   <main id="main">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Каталог</span>
-    </nav>
-
     <section class="section">
       <h1>Каталог товаров</h1>
-      <p>Все товары нашего магазина.</p>
+      <p>Все самое лучшее для ценителей качественного звука.</p>
       
-      <div class="products-grid">
+      <div class="catalog-controls" style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+        <input type="text" data-search-input placeholder="Поиск по названию..." style="padding: 8px; border-radius: 6px; border: 1px solid var(--color-border);">
         
-        <!-- Карточка 1: Колонка -->
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/flip5.jpg" alt="Колонка JBL Flip 5">
-          </div>
-          <h3 class="product-card__title">Колонка JBL Flip 5</h3>
-          <p class="product-card__description">Портативная колонка с мощным звуком и защитой от воды.</p>
-          <p class="product-card__price">9 990 руб.</p>
-          <a class="button button--primary product-card__button" href="product-flip5.html">Подробнее</a>
-        </article>
+        <select data-category-select style="padding: 8px; border-radius: 6px; border: 1px solid var(--color-border);">
+          <option value="all">Все категории</option>
+          <option value="players">Плееры</option>
+          <option value="headphones">Наушники</option>
+          <option value="vinyl">Винил</option>
+          <option value="catalog">Разное</option>
+        </select>
 
-        <!-- Карточка 2: Наушники -->
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/SONY.jpg" alt="Наушники Sony WH-1000XM4">
-          </div>
-          <h3 class="product-card__title">Наушники Sony WH-1000XM4</h3>
-          <p class="product-card__description">Беспроводные наушники с активным шумоподавлением.</p>
-          <p class="product-card__price">29 990 руб.</p>
-          <a class="button button--primary product-card__button" href="product-sony.html">Подробнее</a>
-        </article>
+        <select data-sort-select style="padding: 8px; border-radius: 6px; border: 1px solid var(--color-border);">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Сначала дешевле</option>
+          <option value="price-desc">Сначала дороже</option>
+          <option value="title-asc">По алфавиту (А-Я)</option>
+        </select>
+      </div>
 
-        <!-- Карточка 3: MacBook Air -->
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/MacBookAir.jpg" alt="Ноутбук MacBook Air">
-          </div>
-          <h3 class="product-card__title">Ноутбук MacBook Air</h3>
-          <p class="product-card__description">Лёгкий и мощный ноутбук для работы и учёбы.</p>
-          <p class="product-card__price">99 990 руб.</p>
-          <a class="button button--primary product-card__button" href="product-macbook.html">Подробнее</a>
-        </article>
+      <p data-catalog-message aria-live="polite" style="margin-bottom: 16px; font-weight: bold; color: var(--color-primary);"></p>
 
-        <!-- Карточка 4: Fujifilm -->
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/Fujifilm_xm5.jpg" alt="Фотоаппарат Fujifilm X-M5">
-          </div>
-          <h3 class="product-card__title">Фотоаппарат Fujifilm X-M5</h3>
-          <p class="product-card__description">Компактная беззеркальная камера с матрицей 26 Мп.</p>
-          <p class="product-card__price">89 990 руб.</p>
-          <a class="button button--primary product-card__button" href="product-fujifilm.html">Подробнее</a>
-        </article>
-
-         <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/marshal.jpg" alt="Наушники Marshall Major IV">
-          </div>
-          <h3 class="product-card__title">Наушники Marshall Major IV</h3>
-          <p class="product-card__description">Легендарный рок-звук, беспроводное подключение и более 80 часов работы.</p>
-          <p class="product-card__price">19 990 руб.</p>
-          <a class="button button--primary product-card__button" href="product-marshall.html">Подробнее</a>
-        </article>
-
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/vinil_arctic.jpg" alt="Arctic Monkeys - AM">
-          </div>
-          <h3 class="product-card__title">Arctic Monkeys — AM</h3>
-          <p class="product-card__description">Пятый студийный альбом британской группы, ставший классикой рока.</p>
-          <p class="product-card__price">4 800 руб.</p>
-          <a class="button button--primary product-card__button" href="vinyl-am.html">Подробнее</a>
-        </article>
-
-          <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/vinil_Billie.jpg" alt="Billie Eilish - Happier Than Ever">
-          </div>
-          <h3 class="product-card__title">Billie Eilish — Happier Than Ever</h3>
-          <p class="product-card__description">Второй студийный альбом, сочетающий нежный вокал и мрачные синтезаторы.</p>
-          <p class="product-card__price">4 600 руб.</p>
-          <a class="button button--primary product-card__button" href="vinyl-billie.html">Подробнее</a>
-        </article>
-
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/vinil_Lana.jpg" alt="Lana Del Rey - Born To Die">
-          </div>
-          <h3 class="product-card__title">Lana Del Rey — Born To Die</h3>
-          <p class="product-card__description">Дебютный альбом, ставший мгновенной классикой и подаривший миру ретро-эстетику.</p>
-          <p class="product-card__price">4 900 руб.</p>
-          <a class="button button--primary product-card__button" href="vinyl-lana.html">Подробнее</a>
-        </article>
-
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/vinil_Neighbourhood.jpg" alt="The Neighbourhood - Wiped Out!">
-          </div>
-          <h3 class="product-card__title">The Neighbourhood — Wiped Out!</h3>
-          <p class="product-card__description">Атмосферный альбом, погружающий в ночной город и меланхоличные риффы.</p>
-          <p class="product-card__price">5 100 руб.</p>
-          <a class="button button--primary product-card__button" href="vinyl-neighbourhood.html">Подробнее</a>
-        </article>
-        
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/3rd_Gen_Ipod.jpg" alt="Apple iPod 3rd Gen">
-          </div>
-          <h3 class="product-card__title">Apple iPod 3rd Gen</h3>
-          <p class="product-card__description">Легендарный MP3-плеер из 2003 года. Классический дизайн с сенсорными кнопками, который подарил миру культуру карманной музыки.</p>
-          <p class="product-card__price">15 990 руб.</p>
-          <a class="button button--primary product-card__button" href="product-ipod3.html">Подробнее</a>
-        </article>
-
-        <article class="product-card">
-          <div class="product-card__media">
-            <img class="product-card__image" src="images/aiwa.jpg" alt="Кассетный плеер Aiwa">
-          </div>
-          <h3 class="product-card__title">Кассетный плеер Aiwa</h3>
-          <p class="product-card__description">Ретро-плеер с теплым аналоговым звуком. Идеально подходит для прослушивания старых кассет и создания уникальной атмосферы.</p>
-          <p class="product-card__price">7 500 руб.</p>
-          <a class="button button--primary product-card__button" href="aiwa.html">Подробнее</a>
-        </article>
-
+      <div class="products-grid" data-products-container>
       </div>
     </section>
   </main>
@@ -161,8 +62,10 @@
   <footer class="site-footer">
     <p>&copy; 2026 Учебный проект. Все права защищены.</p>
   </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
   
-   <script src="js/data.js" defer></script>
-   <script src="js/main.js" defer></script>
 </body>
 </html>
