@@ -43,15 +43,6 @@ const products = [{
   rating: 4.0,
   isAvailable: true
 },
-{
-  id: 4,
-  title: 'Marshall Major IV',
-  category: 'headphones',
-  price: 19990,
-  discountPercent: 10, 
-  rating: 4.0,
-  isAvailable: true
-},
 
 // винил -----------------------
 

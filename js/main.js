@@ -94,3 +94,73 @@ document.addEventListener('DOMContentLoaded', () => {
     messageElement.textContent = `JavaScript подключен. В каталоге ${products.length} товаров. Главный хит: ${firstProduct.title} за ${formatPrice(finalPrice)}!`;
   }
 });
+
+// ==========================================
+// ПРАКТИКА 16
+// ==========================================
+
+function searchProducts(items, query) {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (normalizedQuery === "") {
+    return items;
+  }
+  return items.filter((product) => {
+    return product.title.toLowerCase().includes(normalizedQuery);
+  });
+}
+
+function filterProductsByCategory(items, category) {
+  if (category === 'all') {
+    return items;
+  }
+  return items.filter((product) => {
+    return product.category === category;
+  });
+}
+
+function filterAvailableProducts(items) {
+  return items.filter((product) => product.isAvailable);
+}
+
+function sortProductsByPrice(items, direction = 'asc') {
+  const productsCopy = [...items]; // копия, чтобы массив не менять
+  if (direction === 'desc') {
+    return productsCopy.sort((a, b) => b.price - a.price);
+  }
+  return productsCopy.sort((a, b) => a.price - b.price);
+}
+
+function sortProductsByTitle(items) {
+  const productsCopy = [...items];
+  return productsCopy.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+function countAvailableProducts(items) {
+  return items.filter((product) => product.isAvailable).length;
+}
+
+function calculateAveragePrice(items) {
+  if (items.length === 0) return 0;
+  const total = items.reduce((sum, product) => sum + product.price, 0);
+  return total / items.length;
+}
+
+function calculateTotalPrice(items) {
+  return items.reduce((sum, product) => sum + product.price, 0);
+}
+
+// ==========================================
+// тестики для функций :)
+// ==========================================
+
+console.log('\n--- ТЕСТИРОВАНИЕ ФУНКЦИЙ  ---');
+
+console.log('1. Поиск по слову "Marshall":', searchProducts(products, "Marshall"));
+console.log('2. Товары категории "vinyl":', filterProductsByCategory(products, "vinyl"));
+console.log('3. Товары в наличии:', filterAvailableProducts(products));
+console.log('4. Сортировка по цене (возрастание):', sortProductsByPrice(products, 'asc'));
+console.log('5. Сортировка по названию (А-Я):', sortProductsByTitle(products));
+
+console.log('6. Количество товаров в наличии:', countAvailableProducts(products));
+console.log('7. Средняя цена товара:', calculateAveragePrice(products).toFixed(2), 'руб.');
+console.log('8. Общая стоимость всех товаров:', calculateTotalPrice(products), 'руб.');
