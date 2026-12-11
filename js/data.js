@@ -2,7 +2,7 @@
 const shopName = 'SOUNDHUB';
 const deliveryPrice = 500; 
 
-const product = [{
+const products = [{
 // плееры ---------------------------
   id: 1,
   title: 'Кассетный плеер Aiwa',
