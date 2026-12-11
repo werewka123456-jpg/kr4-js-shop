@@ -73,6 +73,7 @@ const products = [{
   rating: 4.6,
   isAvailable: true
 },
+
 {
   id: 7,
   title: 'виниловая пластинка Billie Eilish — Happier Than Ever',

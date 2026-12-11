@@ -63,7 +63,7 @@ function getAvailabilityStatus(isAvailable) {
 }
 
 function createShortDescription(product) {
-  return `${product.title} — рейтинг ${product.rating} ★. Статус: ${getAvailabilityStatus(product.isAvailable)}.`;
+  return `${product.title} — рейтинг ${product.rating}. Статус: ${getAvailabilityStatus(product.isAvailable)}.`;
 }
 
 // ==========================================
