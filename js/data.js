@@ -130,6 +130,4 @@ const products = [{
   rating: 4.4,
   isAvailable: true
 },
-]
-
-console.log('Файл data.js загружен. Товар:', product.title);
+];
