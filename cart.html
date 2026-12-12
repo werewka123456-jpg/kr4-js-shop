@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина – SOUNDHUB</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">SOUNDHUB</a>
+      <nav class="site-nav"><ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <main class="section" style="max-width: 800px; margin: 40px auto;">
+    <h1>Ваша корзина</h1>
+    <div id="cart-container"></div>
+    <h2 id="cart-total" style="margin-top: 20px; color: var(--color-primary);"></h2>
+    <a href="catalog.html" class="button button--secondary" style="margin-top: 20px;">← Вернуться в каталог</a>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</body>
+</html>
