@@ -61,12 +61,39 @@ function renderCatalog() {
     const finalPrice = calculateDiscount(product.price, product.discountPercent);
     price.textContent = formatPrice(finalPrice);
 
+    const actions = document.createElement('div');
+    actions.style.display = 'flex';
+    actions.style.gap = '8px';
+    actions.style.marginTop = 'auto'; // Прижимаем к низу карточки
+
     const link = document.createElement('a');
-    link.classList.add('button', 'button--primary', 'product-card__button');
+    link.classList.add('button', 'button--secondary'); // secondary, чтобы не спорила с корзиной
     link.href = product.link || '#';
     link.textContent = 'Подробнее';
+    link.style.flex = '1';
 
-    card.append(media, title, price, link);
+    const cartBtn = document.createElement('button');
+    cartBtn.classList.add('button', 'button--primary');
+    cartBtn.textContent = 'В корзину';
+    cartBtn.style.flex = '1';
+    
+    cartBtn.addEventListener('click', () => {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      const existingItem = cart.find(item => item.id === product.id);
+      
+      if (existingItem) {
+        alert('Этот товар уже в корзине!');
+      } else {
+        cart.push(product);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`Товар "${product.title}" добавлен в корзину!`);
+      }
+    });
+
+    actions.append(link, cartBtn);
+
+    card.append(media, title, price, actions);
     productsContainer.append(card);
   });
 }
